@@ -710,3 +710,32 @@ textarea {
     transition: none;
   }
 }
+
+
+/* Nexo mobile usability pass, 2026-12-26. Changes presentation only. */
+button, [role="button"], select, input { touch-action: manipulation; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-ember, #f0b75d); outline-offset: 3px; }
+button, input, select, textarea { max-width:100%; }
+@media (max-width: 640px) {
+  .shell { min-height: 100dvh; }
+  .btn, .ghost, .activity-jump, .dock button { min-height: 48px; }
+  .dock button { min-height: 68px; font-size: 13px; padding-inline: 2px; }
+  .shell { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .top-row { flex-wrap: wrap; }
+  .row > * { min-width: 0; }
+  input, select, textarea { font-size: 16px; }
+  .btn, .entry, .panel, .tiny { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .dock button { font-size: 12px; }
+  .links { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
